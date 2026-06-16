@@ -1,0 +1,70 @@
+{
+  "name": "pdf-editor",
+  "version": "1.0.0",
+  "description": "Production-Ready PDF Editor System with Full Capabilities",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.js",
+    "build": "babel src --out-dir dist",
+    "serve": "node src/api/server.js",
+    "db:migrate": "node src/utils/database/migrate.js",
+    "audit:clean": "node src/utils/cleanup.js"
+  },
+  "keywords": [
+    "pdf",
+    "editor",
+    "ocr",
+    "document",
+    "manipulation",
+    "annotations",
+    "signatures"
+  ],
+  "author": "PDF Editor System AI",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-fileupload": "^1.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.3",
+    "multer": "^1.4.5-lts.1",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^1.1.1",
+    "pdf2json": "^3.0.0",
+    "pdfkit": "^0.15.0",
+    "rate-limiter-flexible": "^5.0.3",
+    "sharp": "^0.33.1",
+    "tesseract.js": "^5.0.4",
+    "uuid": "^9.0.0",
+    "winston": "^3.11.0",
+    "ws": "^8.15.1"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.23.0",
+    "@babel/core": "^7.23.2",
+    "@babel/preset-env": "^7.23.2",
+    "eslint": "^8.52.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "config": {
+    "max_file_size": "50MB",
+    "temp_dir": "./temp",
+    "upload_dir": "./uploads",
+    "storage_dir": "./storage",
+    "port": 3000,
+    "environment": "development"
+  }
+}
